@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1b">
+
+<title>A Little Something for Sienna ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #e9ca91;
+  --pink: #f0b9d4;
+  --white: #fff5f8;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #453047 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, #38243d 0%, transparent 45%),
+    #100d1b;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .15;
+    transform: scale(.6);
+  }
+  to {
+    opacity: .9;
+    transform: scale(1.5);
+  }
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 38px 25px;
+  border: 1px solid rgba(233,202,145,.25);
+  background: linear-gradient(
+    145deg,
+    rgba(91,61,91,.28),
+    rgba(30,22,43,.88)
+  );
+  border-radius: 25px;
+  box-shadow: 0 15px 70px rgba(0,0,0,.4);
+  backdrop-filter: blur(15px);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 23px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(48px, 12vw, 75px);
+  font-style: italic;
+  color: var(--pink);
+  text-shadow: 0 0 30px #f0b9d455;
+}
+
+h2 {
+  font-size: 33px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 2;
+  color: #e8dce9;
+}
+
+.gold-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.btn {
+  background: linear-gradient(135deg,#d7ad75,#a8788e);
+  border: none;
+  border-radius: 35px;
+  padding: 15px 25px;
+  color: #211522;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: .5px;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #d7ad7544;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.fade {
+  animation: fade .8s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tag {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.compliments {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.compliment {
+  padding: 17px 13px;
+  border: 1px solid #e9ca912b;
+  border-radius: 15px;
+  background: #ffffff09;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.compliment:hover {
+  background: #e9ca9117;
+  transform: scale(1.02);
+}
+
+.compliment span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.question {
+  margin: 25px 0 10px;
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  color: var(--pink);
+}
+
+.answer {
+  display: inline-block;
+  margin: 8px 5px;
+  padding: 12px 17px;
+  border: 1px solid #e9ca91;
+  border-radius: 30px;
+  color: white;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.answer:hover {
+  background: #e9ca9122;
+}
+
+#answerMessage {
+  margin-top: 20px;
+  color: var(--gold);
+  min-height: 50px;
+}
+
+.letter {
+  text-align: left;
+  padding: 20px;
+  border-radius: 15px;
+  background: #ffffff08;
+  border: 1px solid #e9ca9125;
+  font-size: 13px;
+  line-height: 2.1;
+  color: #eee0ed;
+}
+
+.signature {
+  color: var(--gold);
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 20px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #a99aaa;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #edb5d3;
+  pointer-events: none;
+  animation: float 9s linear forwards;
+  z-index: 1;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+.music-control {
+  position: fixed;
+  bottom: 18px;
+  right: 15px;
+  z-index: 5;
+  border: 1px solid #e9ca9166;
+  background: #251a30ee;
+  color: var(--gold);
+  padding: 11px 15px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+}
+
+.music-control.visible {
+  display: block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="sienna.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicControl" onclick="toggleMusic()">
+  ♫ Music: ON
+</button>
+
+<!-- INTRO -->
+<section class="screen" id="intro">
+  <div class="panel fade">
+
+    <div class="eyebrow">A LITTLE DIGITAL SURPRISE</div>
+
+    <div class="sparkle">✧ ✨ ✧</div>
+
+    <p>Some people deserve a little extra sunshine...</p>
+
+    <h1>Sienna</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      And today, this little corner of the internet
+      belongs entirely to you.
+    </p>
+
+    <button class="btn" onclick="startExperience()">
+      OPEN YOUR LITTLE SURPRISE ✨
+    </button>
+
+    <footer>MADE WITH A LITTLE THOUGHT</footer>
+
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="screen hidden" id="welcome">
+  <div class="panel fade">
+
+    <div class="eyebrow">CHAPTER ONE</div>
+
+    <h2>Well, hello there...</h2>
+
+    <p>
+      First of all, I hope you're having a beautiful day.
+      If not, consider this a small attempt to make it better.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p>
+      I don't have a grand speech prepared.
+      Just a few thoughts, a little creativity,
+      and someone I wanted to make smile.
+    </p>
+
+    <button class="btn" onclick="show('compliments')">
+      LET'S KEEP GOING →
+    </button>
+
+  </div>
+</section>
+
+<!-- COMPLIMENTS -->
+<section class="screen hidden" id="compliments">
+  <div class="panel fade">
+
+    <div class="eyebrow">CHAPTER TWO</div>
+
+    <h2>A few little reminders</h2>
+
+    <p>
+      Things worth remembering, especially on ordinary days.
+    </p>
+
+    <div class="compliments">
+
+      <div class="compliment">
+        <span>🌷</span>
+        Your presence can make a day feel brighter.
+      </div>
+
+      <div class="compliment">
+        <span>✨</span>
+        You deserve kindness, happiness and genuine appreciation.
+      </div>
+
+      <div class="compliment">
+        <span>🦋</span>
+        Never underestimate the beauty of simply being yourself.
+      </div>
+
+      <div class="compliment">
+        <span>🌙</span>
+        You deserve days that give you countless reasons to smile.
+      </div>
+
+    </div>
+
+    <button class="btn" onclick="show('game')">
+      ONE LITTLE QUESTION FOR YOU →
+    </button>
+
+  </div>
+</section>
+
+<!-- PLAYFUL QUESTION -->
+<section class="screen hidden" id="game">
+  <div class="panel fade">
+
+    <div class="eyebrow">CHAPTER THREE</div>
+
+    <div class="sparkle">💫</div>
+
+    <h2>Let's see...</h2>
+
+    <p class="question">Have you smiled today?</p>
+
+    <button class="answer" onclick="reply(1)">
+      YES, OF COURSE! 😌
+    </button>
+
+    <button class="answer" onclick="reply(2)">
+      NOT YET 🙈
+    </button>
+
+    <button class="answer" onclick="reply(3)">
+      MAYBE NOW... 😂
+    </button>
+
+    <p id="answerMessage"></p>
+
+    <button class="btn" onclick="show('letter')">
+      THERE'S A LETTER FOR YOU 💌
+    </button>
+
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="screen hidden" id="letter">
+  <div class="panel fade">
+
+    <div class="eyebrow">CHAPTER FOUR</div>
+
+    <h2>A little note...</h2>
+
+    <div class="letter">
+
+      Dear Sienna,
+
+      <br><br>
+
+      I know this is a rather unusual way of saying
+      something simple, but sometimes even the smallest
+      gestures can carry a beautiful thought.
+
+      <br><br>
+
+      I just wanted you to know that I appreciate
+      the person you are. There's something about you
+      that has caught my attention, and I find myself
+      wanting to know more about you.
+
+      <br><br>
+
+      I don't know where this little feeling might lead,
+      and I don't want to rush anything.
+      I simply think you're worth getting to know.
+
+      <br><br>
+
+      So keep that smile, keep being yourself,
+      and never forget that someone out here
+      thinks you're pretty wonderful.
+
+      <div class="signature">
+        With a little admiration ❤️
+      </div>
+
+    </div>
+
+    <button class="btn" onclick="show('finale')">
+      ONE LAST THING... ✨
+    </button>
+
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="screen hidden" id="finale">
+  <div class="panel fade">
+
+    <div class="eyebrow">JUST BEFORE YOU GO</div>
+
+    <div class="sparkle">🌹 ✨ 🌹</div>
+
+    <h1>Keep Shining</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      If this little website managed to steal even
+      one smile from you, then it has accomplished
+      exactly what it came here to do.
+    </p>
+
+    <br>
+
+    <p>
+      Take care of yourself, Sienna.
+      You deserve beautiful things.
+    </p>
+
+    <div class="signature">
+      Until next time... ❤️
+    </div>
+
+    <button class="btn" onclick="show('intro')">
+      EXPERIENCE IT AGAIN ↺
+    </button>
+
+    <footer>THE END... OR JUST THE BEGINNING?</footer>
+
+  </div>
+</section>
+
+<script>
+
+// MUSIC
+const music = document.getElementById("bgMusic");
+const musicControl = document.getElementById("musicControl");
+
+function startExperience() {
+
+  music.volume = 0.35;
+
+  music.play().then(() => {
+    musicControl.classList.add("visible");
+    musicControl.textContent = "♫ Music: ON";
+  }).catch(() => {
+    musicControl.classList.add("visible");
+    musicControl.textContent = "♫ Tap for music";
+  });
+
+  show("welcome");
+}
+
+function toggleMusic() {
+
+  if (music.paused) {
+    music.play().then(() => {
+      musicControl.textContent = "♫ Music: ON";
+    }).catch(() => {
+      musicControl.textContent = "♫ Music unavailable";
+    });
+  } else {
+    music.pause();
+    musicControl.textContent = "♫ Music: OFF";
+  }
+}
+
+// PAGE NAVIGATION
+function show(id) {
+
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.add("hidden");
+  });
+
+  const page = document.getElementById(id);
+
+  page.classList.remove("hidden");
+
+  const panel = page.querySelector(".panel");
+
+  panel.classList.remove("fade");
+
+  void panel.offsetWidth;
+
+  panel.classList.add("fade");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// QUESTION RESPONSES
+function reply(choice) {
+
+  const messages = {
+
+    1: "Excellent! I hope that smile stays with you all day. 🌷",
+
+    2: "Well, I hope this little surprise changes that. 😊",
+
+    3: "I'll happily take partial credit for that one! 😂❤️"
+
+  };
+
+  document.getElementById("answerMessage").textContent =
+    messages[choice];
+
+}
+
+// BACKGROUND STARS
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+
+  const size = Math.random() * 3 + 1;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  star.style.animationDelay = Math.random() * 4 + "s";
+
+  stars.appendChild(star);
+
+}
+
+// FLOATING HEARTS
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.textContent =
+    ["♡", "♥", "✧", "✨"][Math.floor(Math.random() * 4)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (7 + Math.random() * 7) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 15000);
+
+}
+
+setInterval(createHeart, 900);
+
+</script>
+
+</body>
+</html>
